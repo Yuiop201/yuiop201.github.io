@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base + Theme ---------- */
+:root { color-scheme: dark; }
+html,body{
+  height:100%;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(120,120,255,.08), transparent),
+    radial-gradient(1000px 500px at 110% 10%, rgba(0,200,160,.07), transparent),
+    #0b0b0d;
+  color:#e6e7eb;
+  font-feature-settings:"ss01","cv01","cv02","cv03";
+}
+*{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+/* ---------- Layout ---------- */
+.container{ @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+/* ---------- Cards (glass) ---------- */
+.card{
+  @apply bg-neutral-900/50 border border-neutral-800/70 rounded-2xl p-4 backdrop-blur;
+  /* statt shadow-[…] in @apply -> echtes CSS: */
+  box-shadow: 0 8px 30px rgba(0,0,0,.15);
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-2xl
+  bg-gradient-to-b from-neutral-800 to-neutral-900
+  border border-neutral-700/80 text-neutral-100
+  hover:from-neutral-700 hover:to-neutral-800
+  active:translate-y-[1px] transition;
+}
+.btn-ghost{
+  @apply inline-flex items-center gap-2 px-3 py-2 rounded-xl
+  text-neutral-300 hover:bg-neutral-800/70 border border-transparent;
+}
+.btn-primary{
+  @apply bg-gradient-to-b from-cyan-500 to-blue-600 text-white
+  hover:from-cyan-400 hover:to-blue-500 border-none;
+}
+
+/* ---------- Inputs ---------- */
+.input,.select,.textarea{
+  @apply w-full rounded-xl bg-neutral-900/70 border border-neutral-800
+  px-3 py-2 text-neutral-200 placeholder:text-neutral-500
+  outline-none focus:ring-2 focus:ring-cyan-500/50;
+}
+
+/* Select: Pfeil via normales CSS (kein bg-[…] in @apply) */
+.select{
+  padding-right: 2.5rem;       /* pr-8 */
+  appearance: none;            /* appearance-none */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23a3a3a3' viewBox='0 0 20 20'><path d='M5.5 7l4.5 5 4.5-5H5.5z'/></svg>");
+  background-repeat: no-repeat; 
+  background-size: 16px;       
+  background-position: right 10px center;
+}
+
+/* Textarea: min-height via CSS (kein min-h-[90px] in @apply) */
+.textarea{ min-height: 90px; }
+
+/* ---------- Table ---------- */
+.table{ @apply w-full text-sm; }
+.table thead th{ @apply text-neutral-400 font-medium py-2 border-b border-neutral-800; }
+.table tbody tr{ @apply border-b border-neutral-900/60; }
+.table tbody tr:hover{ @apply bg-neutral-900/40; }
+.table td{ @apply py-3 align-middle; }
+
+/* ---------- Badges ---------- */
+.badge{ @apply inline-flex items-center px-2 py-0.5 rounded-lg text-xs bg-neutral-800/80 border border-neutral-700; }
+.badge-green{ @apply bg-emerald-500/15 text-emerald-300 border-emerald-700/40; }
+.badge-yellow{ @apply bg-amber-500/15 text-amber-300 border-amber-700/40; }
+.badge-red{ @apply bg-rose-500/15 text-rose-300 border-rose-700/40; }
+
+/* ---------- Navbar ---------- */
+.navbar{ @apply sticky top-0 z-40 backdrop-blur bg-black/20 border-b border-neutral-900; }
+.nav-pill{ @apply px-3 py-2 rounded-2xl border transition; }
+.nav-pill--active{ @apply border-cyan-500 bg-cyan-500/10 text-white; }
+.nav-pill--idle{ @apply border-neutral-800 hover:bg-neutral-900 text-neutral-300; }
+
+/* ---------- Utils ---------- */
+.kpi{ @apply text-3xl font-semibold tracking-tight; }
+.mono{ font-variant-numeric: tabular-nums; }
